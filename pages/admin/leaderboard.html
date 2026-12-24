@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Leaderboard - PokéPuzzle Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root="../.." data-active="leaderboard" data-layout="admin">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-10 px-4">
+        <div class="max-w-5xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                    <div>
+                        <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl mb-1">Leaderboard Management</h1>
+                        <p class="text-slate-600 text-sm">Edit or delete scores from the public leaderboard.</p>
+                    </div>
+                    <button id="reset-leaderboard-btn" type="button"
+                            class="self-start sm:self-auto bg-poke-red text-white font-pixel text-xs px-4 py-2.5 rounded-lg shadow-pixel-red hover:-translate-y-0.5 transition-all">
+                        Reset Defaults
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-poke-dark text-poke-yellow font-pixel text-xs">
+                                <th class="p-4">Rank</th>
+                                <th class="p-4">Trainer Name</th>
+                                <th class="p-4">Score</th>
+                                <th class="p-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-leaderboard-body" class="divide-y divide-slate-200 text-sm"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../../assets/js/app.js"></script>
+    <script type="module" src="../../assets/js/admin.js"></script>
+</body>
+</html>

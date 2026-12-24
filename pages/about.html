@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Pokémon Puzzle Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root=".." data-active="about" data-layout="public">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-10 px-4">
+        <div class="max-w-3xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+                <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl text-center">About PokéPuzzle</h1>
+                <p class="text-slate-600 leading-relaxed">
+                    Welcome to the ultimate test of Pokémon knowledge! This website was created by fans, for fans, as a fun way to challenge your memory and recognition of your favorite Pokémon.
+                </p>
+                <div class="bg-slate-50 border-2 border-poke-blue/30 rounded-xl p-5">
+                    <h2 class="font-pixel text-poke-dark text-sm mb-2">Our Mission</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Our goal is to provide a simple, fun, and engaging experience for Pokémon trainers of all ages. Whether you're a seasoned professor or just starting your journey, we hope you have a great time guessing and discovering new Pokémon.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="how-to-play.html"
+                       class="inline-block bg-poke-yellow text-poke-dark font-pixel text-xs sm:text-sm px-5 py-3 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all">
+                        How To Play
+                    </a>
+                    <a href="contact.html"
+                       class="inline-block bg-poke-red text-white font-pixel text-xs sm:text-sm px-5 py-3 rounded-lg shadow-pixel-red hover:-translate-y-0.5 hover:shadow-pixel-red-lg transition-all">
+                        Contact Us
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

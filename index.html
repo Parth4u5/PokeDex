@@ -3,52 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PokéPuzzle — Guess the Pokémon from its shadow, fill your Pokédex, and climb the trainer leaderboard.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <title>Pokémon Puzzle Game - Home</title>
-    <link rel="stylesheet" href="WEBSTYLE.css">
-    <link rel="stylesheet" href="4_Game.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
 </head>
-<body>
-    <!-- Header with Navigation -->
-    <header class="main-header">
-        <div class="container">
-            <a href="index.html" class="logo">PokéPuzzle</a>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html" class="active">Index</a></li>
-                    <li><a href="4_Game.html">Play Game</a></li>
-                    <li><a href="5_Pokedex.html">Pokédex</a></li>
-                    <li><a href="6_LeaderBoard.html">Leaderboard</a></li>
-                    <li><a href="9_About.html">About</a></li>
-                    <li><a href="2_Login.html">Login</a></li>
-                    <li><a href="11_admin_dashboard.html">Admin Panel</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root="." data-active="home" data-layout="public">
+    <header id="site-header"></header>
 
-    <!-- Main Content -->
-    <main>
-        <div class="container" style="text-align: center;">
-             <div class="card" style="animation: fadeIn 1s;">
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu" width="200">
-                <h1>Welcome to the Pokémon Puzzle Challenge!</h1>
-                <p style="font-size: 1.2rem; color: #555;">
+    <main class="flex-grow py-8 sm:py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-10 shadow-2xl text-center">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+                     alt="Pikachu"
+                     class="w-44 h-44 sm:w-52 sm:h-52 mx-auto object-contain mb-4 drop-shadow-md">
+                <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-3xl leading-relaxed mb-4">
+                    Welcome to the Pokémon Puzzle Challenge!
+                </h1>
+                <p id="home-welcome-message" class="text-lg sm:text-xl text-slate-600 font-medium mb-3">
                     Test your Pokémon knowledge! Can you guess the Pokémon from its shadow?
                 </p>
-                <p>
+                <p class="text-slate-600 max-w-2xl mx-auto mb-8">
                     Join thousands of trainers in a fun and challenging puzzle game. Climb the leaderboard, fill your Pokédex, and become the ultimate Puzzle Master!
                 </p>
-                <a href="4_Game.html" class="btn">Play Now!</a>
-                <a href="3_Register.html" class="btn btn-danger">Register</a>
-             </div>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="pages/game.html"
+                       class="inline-block bg-poke-yellow text-poke-dark font-pixel text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-poke-blue">
+                        Play Now!
+                    </a>
+                    <a href="pages/register.html"
+                       class="inline-block bg-poke-red text-white font-pixel text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-pixel-red hover:-translate-y-0.5 hover:shadow-pixel-red-lg transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-poke-yellow">
+                        Register
+                    </a>
+                </div>
+            </section>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="container">
-            <p>&copy; 2024 Pokémon Puzzle Game. All rights reserved. Not affiliated with Nintendo or The Pokémon Company.</p>
-        </div>
-    </footer>
+    <footer id="site-footer"></footer>
+    <script src="assets/js/app.js"></script>
 </body>
 </html>

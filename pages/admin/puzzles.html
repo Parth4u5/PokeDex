@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Puzzles - PokéPuzzle Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root="../.." data-active="puzzles" data-layout="admin">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-10 px-4">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl text-center mb-6">Add New Pokémon</h1>
+                <form id="add-puzzle-form" class="space-y-4 max-w-xl mx-auto">
+                    <div>
+                        <label for="pokename" class="block font-pixel text-xs text-poke-dark mb-2">Pokémon Name</label>
+                        <input type="text" id="pokename" name="pokename" required placeholder="e.g., Gengar"
+                               class="w-full px-4 py-2.5 border-2 border-poke-blue rounded-lg focus:outline-none focus:border-poke-yellow focus:ring-4 focus:ring-poke-yellow/40">
+                    </div>
+                    <div>
+                        <label for="poke-img-url" class="block font-pixel text-xs text-poke-dark mb-2">Pokémon Image URL</label>
+                        <input type="url" id="poke-img-url" name="poke-img-url" required placeholder="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png"
+                               class="w-full px-4 py-2.5 border-2 border-poke-blue rounded-lg focus:outline-none focus:border-poke-yellow focus:ring-4 focus:ring-poke-yellow/40">
+                    </div>
+                    <img id="puzzle-preview" src="" alt="Preview" class="hidden w-28 h-28 object-contain mx-auto bg-slate-100 rounded-xl p-2 border border-slate-200">
+                    <button type="submit"
+                            class="bg-poke-yellow text-poke-dark font-pixel text-sm px-6 py-3 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all">
+                        Add to Game
+                    </button>
+                </form>
+            </section>
+
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <h2 class="font-pixel text-poke-yellow pixel-text-shadow text-lg sm:text-xl text-center mb-6">Current Pokémon in Game</h2>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-poke-dark text-poke-yellow font-pixel text-xs">
+                                <th class="p-4">ID</th>
+                                <th class="p-4">Pokémon</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-puzzles-body" class="divide-y divide-slate-200 text-sm"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../../assets/js/app.js"></script>
+    <script type="module" src="../../assets/js/admin.js"></script>
+</body>
+</html>

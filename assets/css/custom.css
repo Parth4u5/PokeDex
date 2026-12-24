@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;500;700&display=swap');
+
+body {
+    background-color: #3c5aa6;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 203, 5, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(227, 53, 13, 0.12) 0%, transparent 40%),
+        linear-gradient(135deg, #2a75bb 0%, #3c5aa6 100%);
+    background-attachment: fixed;
+}
+
+.pixel-text-shadow {
+    text-shadow: 2px 2px 0 #3c5aa6, -2px -2px 0 #3c5aa6, 2px -2px 0 #3c5aa6, -2px 2px 0 #3c5aa6;
+}
+
+.pokemon-silhouette {
+    filter: brightness(0) drop-shadow(0 0 15px rgba(255, 203, 5, 0.5));
+    animation: pokePulse 2s infinite;
+}
+
+.pokemon-revealed {
+    filter: none;
+    animation: none;
+}
+
+@keyframes pokePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pokemon-silhouette {
+        animation: none;
+    }
+    * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

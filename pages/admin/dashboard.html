@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PokéPuzzle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root="../.." data-active="dashboard" data-layout="admin">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-10 px-4">
+        <div class="max-w-5xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="text-center">
+                    <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl mb-2">Admin Dashboard</h1>
+                    <p class="text-slate-600">Welcome, Admin! Live metrics from your PokéPuzzle store.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 border-2 border-poke-yellow rounded-xl p-5 text-center shadow-sm">
+                        <h2 class="font-pixel text-poke-dark text-xs mb-3">Total Users</h2>
+                        <p id="kpi-users" class="text-3xl font-bold text-poke-blue">0</p>
+                    </div>
+                    <div class="bg-slate-50 border-2 border-poke-yellow rounded-xl p-5 text-center shadow-sm">
+                        <h2 class="font-pixel text-poke-dark text-xs mb-3">Active Puzzles</h2>
+                        <p id="kpi-puzzles" class="text-3xl font-bold text-poke-blue">0</p>
+                    </div>
+                    <div class="bg-slate-50 border-2 border-poke-yellow rounded-xl p-5 text-center shadow-sm">
+                        <h2 class="font-pixel text-poke-dark text-xs mb-3">Games Played</h2>
+                        <p id="kpi-games" class="text-3xl font-bold text-poke-blue">0</p>
+                    </div>
+                    <div class="bg-slate-50 border-2 border-poke-yellow rounded-xl p-5 text-center shadow-sm">
+                        <h2 class="font-pixel text-poke-dark text-xs mb-3">Top Score</h2>
+                        <p id="kpi-top-score" class="text-3xl font-bold text-emerald-600">0</p>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <h2 class="font-pixel text-poke-dark text-sm mb-4">Quick Actions</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="users.html"
+                           class="inline-block bg-poke-yellow text-poke-dark font-pixel text-xs sm:text-sm px-5 py-3 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all">
+                            Manage Users
+                        </a>
+                        <a href="puzzles.html"
+                           class="inline-block bg-poke-yellow text-poke-dark font-pixel text-xs sm:text-sm px-5 py-3 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all">
+                            Add a New Puzzle
+                        </a>
+                        <a href="settings.html"
+                           class="inline-block bg-poke-blue text-white font-pixel text-xs sm:text-sm px-5 py-3 rounded-lg hover:bg-poke-dark transition-all">
+                            Site Settings
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../../assets/js/app.js"></script>
+    <script type="module" src="../../assets/js/admin.js"></script>
+</body>
+</html>

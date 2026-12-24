@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Play - Pokémon Puzzle Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root=".." data-active="about" data-layout="public">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-10 px-4">
+        <div class="max-w-3xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="text-center">
+                    <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl mb-2">How to Play</h1>
+                    <p class="text-slate-600">Playing the Pokémon Puzzle game is as easy as throwing a Poké Ball!</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-slate-50 border-2 border-poke-blue/30 rounded-xl p-5">
+                        <h2 class="font-pixel text-poke-dark text-sm mb-2">Step 1: Look at the Shadow</h2>
+                        <p class="text-slate-600">On the game page, you will see a silhouette of a Pokémon. Study its shape carefully.</p>
+                    </div>
+                    <div class="bg-slate-50 border-2 border-poke-blue/30 rounded-xl p-5">
+                        <h2 class="font-pixel text-poke-dark text-sm mb-2">Step 2: Make Your Guess</h2>
+                        <p class="text-slate-600">Type the name of the Pokémon you think it is into the input box provided. Don't worry about capitalization!</p>
+                    </div>
+                    <div class="bg-slate-50 border-2 border-poke-blue/30 rounded-xl p-5">
+                        <h2 class="font-pixel text-poke-dark text-sm mb-2">Step 3: Check Your Answer</h2>
+                        <p class="text-slate-600">Click the "Guess!" button. If you are correct, the Pokémon will be revealed!</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <a href="game.html"
+                       class="inline-block bg-poke-yellow text-poke-dark font-pixel text-sm px-6 py-3.5 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all">
+                        I'm Ready to Play!
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

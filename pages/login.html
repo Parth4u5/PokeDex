@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pokémon Puzzle Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root=".." data-active="login" data-layout="public">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-12 px-4 flex items-center">
+        <div class="max-w-md w-full mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl text-center mb-6">Trainer Login</h1>
+                <form id="login-form" class="space-y-5" novalidate>
+                    <div>
+                        <label for="username" class="block font-pixel text-xs text-poke-dark mb-2">Username</label>
+                        <input type="text" id="username" name="username" required placeholder="Enter your username"
+                               class="w-full px-4 py-2.5 border-2 border-poke-blue rounded-lg focus:outline-none focus:border-poke-yellow focus:ring-4 focus:ring-poke-yellow/40">
+                    </div>
+                    <div>
+                        <label for="password" class="block font-pixel text-xs text-poke-dark mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" required placeholder="Enter your password"
+                                   class="w-full px-4 py-2.5 pr-16 border-2 border-poke-blue rounded-lg focus:outline-none focus:border-poke-yellow focus:ring-4 focus:ring-poke-yellow/40">
+                            <button type="button" data-toggle-password="password"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-poke-blue hover:text-poke-dark px-2 py-1">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+                    <p id="login-error" class="hidden text-sm font-medium text-poke-red bg-red-50 border border-red-200 rounded-lg px-3 py-2" role="alert"></p>
+                    <button type="submit"
+                            class="w-full bg-poke-yellow text-poke-dark font-pixel text-sm py-3.5 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all">
+                        Login
+                    </button>
+                </form>
+                <p class="text-center text-xs text-slate-500 mt-4">
+                    Demo account: <span class="font-bold">AshKetchum1</span> / <span class="font-bold">password123</span>
+                </p>
+                <p class="text-center text-sm text-slate-600 mt-3">
+                    Don't have an account? <a href="register.html" class="text-poke-blue font-bold hover:underline">Register here!</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../assets/js/app.js"></script>
+    <script type="module" src="../assets/js/auth.js"></script>
+</body>
+</html>

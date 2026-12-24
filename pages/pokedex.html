@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex - Pokémon Puzzle Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root=".." data-active="pokedex" data-layout="public">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-10 px-4">
+        <div class="max-w-6xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                    <div>
+                        <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl mb-1">
+                            Pokédex
+                        </h1>
+                        <p class="text-slate-600 text-sm">Click any Pokémon to inspect its stats. Catch more in the game!</p>
+                    </div>
+                    <span id="caught-counter" class="self-start sm:self-auto bg-emerald-100 text-emerald-800 font-pixel text-xs px-4 py-2 rounded-full">
+                        0 / 0 Caught
+                    </span>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <label for="pokedex-search" class="sr-only">Search Pokémon</label>
+                        <input type="text" id="pokedex-search" placeholder="Search by name or #ID..."
+                               class="flex-1 px-4 py-2.5 border-2 border-poke-blue rounded-lg bg-white focus:outline-none focus:border-poke-yellow">
+                        <label for="status-filter" class="sr-only">Filter by caught status</label>
+                        <select id="status-filter"
+                                class="px-4 py-2.5 border-2 border-poke-blue rounded-lg bg-white font-medium focus:outline-none focus:border-poke-yellow">
+                            <option value="all">All Status</option>
+                            <option value="caught">Caught Only</option>
+                            <option value="uncaught">Wild / Uncaught</option>
+                        </select>
+                    </div>
+                    <div id="type-pills" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Grid -->
+                <div id="pokedex-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+                <div id="pokedex-empty" class="hidden text-center py-12 text-slate-500 font-medium">
+                    No Pokémon match your search or filter.
+                </div>
+
+                <div class="text-center mt-8">
+                    <button id="load-more-btn" type="button"
+                            class="bg-poke-yellow text-poke-dark font-pixel text-xs sm:text-sm px-6 py-3 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all">
+                        Load More from PokéAPI
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="pokemon-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-white border-4 border-poke-yellow rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button id="modal-close" type="button" aria-label="Close modal"
+                    class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-poke-red hover:text-white font-bold flex items-center justify-center transition-colors">
+                &times;
+            </button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer id="site-footer"></footer>
+    <script src="../assets/js/app.js"></script>
+    <script type="module" src="../assets/js/pokedex.js"></script>
+</body>
+</html>

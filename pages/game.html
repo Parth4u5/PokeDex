@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play - Pokémon Puzzle Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root=".." data-active="game" data-layout="public">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-6 sm:py-10 px-4">
+        <div class="max-w-3xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-5 sm:p-8 shadow-2xl text-center">
+                <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl mb-4">
+                    Who's That Pokémon?
+                </h1>
+
+                <!-- Controls: Mode & Region -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3 mb-5">
+                    <div class="flex items-center gap-2">
+                        <button id="mode-classic" type="button">Classic</button>
+                        <button id="mode-choice" type="button">Multiple Choice</button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="region-select" class="text-xs font-bold text-slate-600 uppercase">Mode:</label>
+                        <select id="region-select"
+                                class="px-3 py-1.5 text-sm border-2 border-poke-blue rounded-lg bg-white font-medium focus:outline-none focus:border-poke-yellow">
+                            <option value="kanto">Kanto (1–151)</option>
+                            <option value="all">All Gens (1–898)</option>
+                            <option value="blitz">Timed Blitz (60s)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- HUD Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                    <div class="bg-slate-50 border border-poke-blue/30 rounded-xl p-3">
+                        <span class="block text-xs text-slate-500 uppercase font-bold">Score</span>
+                        <span id="stat-score" class="font-pixel text-poke-blue text-base sm:text-lg">0</span>
+                    </div>
+                    <div class="bg-slate-50 border border-poke-blue/30 rounded-xl p-3">
+                        <span class="block text-xs text-slate-500 uppercase font-bold">Streak</span>
+                        <span id="stat-streak" class="font-pixel text-amber-600 text-xs sm:text-sm">0 (x1)</span>
+                    </div>
+                    <div class="bg-slate-50 border border-poke-blue/30 rounded-xl p-3">
+                        <span class="block text-xs text-slate-500 uppercase font-bold">Best</span>
+                        <span id="stat-best" class="font-pixel text-emerald-600 text-base sm:text-lg">0</span>
+                    </div>
+                    <div class="bg-slate-50 border border-poke-blue/30 rounded-xl p-3">
+                        <span class="block text-xs text-slate-500 uppercase font-bold">Caught</span>
+                        <span id="stat-caught" class="font-pixel text-poke-dark text-base sm:text-lg">0</span>
+                    </div>
+                </div>
+
+                <div id="timer-wrap" class="hidden mb-4">
+                    <span class="inline-flex items-center gap-2 bg-poke-red text-white font-pixel text-xs px-4 py-2 rounded-full shadow">
+                        Time Left: <span id="stat-timer">60s</span>
+                    </span>
+                </div>
+
+                <!-- Silhouette Stage -->
+                <div class="relative bg-slate-100/80 border-2 border-slate-200 rounded-xl p-6 mb-4 flex items-center justify-center min-h-[17rem]">
+                    <div id="pokemon-loading" class="absolute inset-0 flex items-center justify-center text-poke-blue font-pixel text-xs animate-pulse">
+                        Loading Pokémon...
+                    </div>
+                    <img id="pokemon-image"
+                         src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
+                         alt="Mystery Pokémon Silhouette"
+                         class="w-56 h-56 sm:w-64 sm:h-64 object-contain pokemon-silhouette transition-all duration-500 opacity-0">
+                </div>
+
+                <!-- Hints -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                    <button id="hint-type" type="button" class="text-xs font-bold px-3 py-1.5 rounded-full bg-sky-100 text-sky-800 hover:bg-sky-200 transition-colors">
+                        Hint: Type (-15 pts)
+                    </button>
+                    <button id="hint-letter" type="button" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200 transition-colors">
+                        Hint: First Letter (-15 pts)
+                    </button>
+                    <button id="hint-gen" type="button" class="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors">
+                        Hint: Era (-15 pts)
+                    </button>
+                </div>
+                <div id="hint-output" class="min-h-[1.25rem] text-xs sm:text-sm font-medium text-slate-600 mb-3"></div>
+
+                <!-- Result Feedback -->
+                <div id="result-message" class="min-h-[1.75rem] font-bold text-lg mb-4" aria-live="polite"></div>
+
+                <!-- Classic Guess Input -->
+                <form id="guess-form" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto mb-5">
+                    <label for="guess-input" class="sr-only">Pokémon Name</label>
+                    <input type="text" id="guess-input" placeholder="Enter your guess..." autocomplete="off"
+                           class="w-full sm:flex-1 px-4 py-3 text-base sm:text-lg text-center border-2 border-poke-blue rounded-lg focus:outline-none focus:border-poke-yellow focus:ring-4 focus:ring-poke-yellow/40">
+                    <button type="submit"
+                            class="w-full sm:w-auto bg-poke-yellow text-poke-dark font-pixel text-sm px-6 py-3.5 rounded-lg shadow-pixel hover:-translate-y-0.5 hover:shadow-pixel-lg transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-poke-blue">
+                        Guess!
+                    </button>
+                </form>
+
+                <!-- Multiple Choice Grid -->
+                <div id="choice-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-5"></div>
+
+                <!-- Action Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-slate-200">
+                    <button id="skip-btn" type="button"
+                            class="bg-slate-200 text-slate-700 font-pixel text-xs px-4 py-2.5 rounded-lg hover:bg-slate-300 transition-colors">
+                        Skip
+                    </button>
+                    <button id="next-btn" type="button"
+                            class="hidden bg-emerald-500 text-white font-pixel text-xs px-5 py-2.5 rounded-lg shadow hover:bg-emerald-600 transition-colors">
+                        Next Pokémon &rarr;
+                    </button>
+                    <button id="save-score-btn" type="button"
+                            class="bg-poke-blue text-white font-pixel text-xs px-4 py-2.5 rounded-lg hover:bg-poke-dark transition-colors">
+                        Save Score
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../assets/js/app.js"></script>
+    <script type="module" src="../assets/js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Pokémon Puzzle Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col" data-root=".." data-active="leaderboard" data-layout="public">
+    <header id="site-header"></header>
+
+    <main class="flex-grow py-8 sm:py-10 px-4">
+        <div class="max-w-5xl mx-auto">
+            <section class="bg-white/95 border-4 border-poke-yellow rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <h1 class="font-pixel text-poke-yellow pixel-text-shadow text-xl sm:text-2xl text-center mb-2">
+                    Top Puzzle Trainers
+                </h1>
+                <p class="text-slate-600 text-center mb-6">See who has the highest score in the Pokémon Puzzle Challenge!</p>
+
+                <!-- Filter Bar -->
+                <div class="flex flex-col sm:flex-row gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
+                    <label for="leaderboard-search" class="sr-only">Search Trainer</label>
+                    <input type="text" id="leaderboard-search" placeholder="Search trainer..."
+                           class="flex-1 px-4 py-2 border-2 border-poke-blue rounded-lg bg-white focus:outline-none focus:border-poke-yellow">
+                    <label for="leaderboard-mode" class="sr-only">Filter Mode</label>
+                    <select id="leaderboard-mode"
+                            class="px-3 py-2 border-2 border-poke-blue rounded-lg bg-white font-medium focus:outline-none focus:border-poke-yellow">
+                        <option value="all">All Modes</option>
+                        <option value="Classic">Classic</option>
+                        <option value="Multiple Choice">Multiple Choice</option>
+                        <option value="Timed Blitz">Timed Blitz</option>
+                    </select>
+                    <label for="leaderboard-sort" class="sr-only">Sort By</label>
+                    <select id="leaderboard-sort"
+                            class="px-3 py-2 border-2 border-poke-blue rounded-lg bg-white font-medium focus:outline-none focus:border-poke-yellow">
+                        <option value="score">Highest Score</option>
+                        <option value="recent">Most Recent</option>
+                    </select>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-poke-dark text-poke-yellow font-pixel text-xs">
+                                <th class="p-4">Rank</th>
+                                <th class="p-4">Trainer Name</th>
+                                <th class="p-4">Mode</th>
+                                <th class="p-4">Score</th>
+                                <th class="p-4">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body" class="divide-y divide-slate-200 text-sm sm:text-base"></tbody>
+                    </table>
+                </div>
+
+                <div id="leaderboard-empty" class="hidden text-center py-8 text-slate-500 font-medium">
+                    No matching trainer scores found.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="../assets/js/app.js"></script>
+    <script type="module" src="../assets/js/leaderboard.js"></script>
+</body>
+</html>
